@@ -1,11 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import heroVideoPoster from "../../imports/hero-v1-poster.png";
+import heroVideoPoster from "../../imports/hero-v1-poster.webp";
 
-// The hero video lives at public/hero.mp4 (served at /hero.mp4) — a raw motion
-// graphic with no border, so the yellow frame is recreated in CSS. Until the file
-// exists the poster shows and the sticky-video behaviour stays off.
-const HERO_VIDEO_SRC = "/hero.mp4";
+// The hero video is a raw motion graphic with no border, so the yellow frame is
+// recreated in CSS. It ships in public/media/ as AV1 (about half the size, picked by
+// browsers that can decode it) with an H.264 fallback, at 1920px for the desktop
+// spotlight and 960px for the small mobile frame. The files are served with a
+// one-year immutable cache (vercel.json), so re-encode to a NEW file name.
+type VideoSource = { src: string; type: string };
+const HERO_SOURCES_DESKTOP: VideoSource[] = [
+  { src: "/media/hero-1920.av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
+  { src: "/media/hero-1920.h264.mp4", type: 'video/mp4; codecs="avc1.640032"' },
+];
+const HERO_SOURCES_MOBILE: VideoSource[] = [
+  { src: "/media/hero-960.av1.mp4", type: 'video/mp4; codecs="av01.0.04M.08"' },
+  { src: "/media/hero-960.h264.mp4", type: 'video/mp4; codecs="avc1.64001F"' },
+];
+// Desktop: only metadata loads with the page; full buffering starts once the visitor
+// scrolls into the hero track (most visitors who never scroll never download it).
+const BUFFER_FROM = 0.02;
 const VIDEO_ASPECT = 1920 / 1162; // source clip aspect ratio
 
 // Scroll-scrubbed phases (progress 0 → 1 over a tall pinned track):
@@ -258,6 +271,7 @@ export default function Hero() {
     const stop = scrollYProgress.on("change", (val) => {
       const prev = lastVal;
       lastVal = val;
+      if (val > BUFFER_FROM && v.preload !== "auto") v.preload = "auto";
       if (lockedRef.current) {
         // Only allow the scroll-up "reverse out" once the spotlight is fully reached —
         // otherwise the momentum passing through 0.39-0.44 during the grow-snap would
@@ -326,7 +340,9 @@ export default function Hero() {
                   playsInline
                   preload="auto"
                 >
-                  <source src={HERO_VIDEO_SRC} type="video/mp4" />
+                  {HERO_SOURCES_MOBILE.map((s) => (
+                    <source key={s.src} src={s.src} type={s.type} />
+                  ))}
                 </video>
               )}
             </div>
@@ -371,9 +387,11 @@ export default function Hero() {
             poster={heroVideoPoster}
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
           >
-            <source src={HERO_VIDEO_SRC} type="video/mp4" />
+            {HERO_SOURCES_DESKTOP.map((s) => (
+              <source key={s.src} src={s.src} type={s.type} />
+            ))}
           </motion.video>
 
           {/* Faint "skip" — appears while the spotlight video plays. */}

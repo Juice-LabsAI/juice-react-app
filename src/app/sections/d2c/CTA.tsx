@@ -1,4 +1,4 @@
-import lemons from "../../../imports/d2c/cta-lemons.png";
+import lemons from "../../../imports/d2c/cta-lemons.webp";
 
 /* Closing CTA card — "You don't need another AI tool. You JUST need a brand."
    Mirrors Figma node 612:260268. */
@@ -10,7 +10,7 @@ export default function CTA() {
           <div className="grid items-stretch gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
             {/* lemon slices, bleeding off the bottom-left */}
             <div className="relative hidden min-h-[300px] lg:block">
-              <img
+              <img loading="lazy" decoding="async"
                 src={lemons}
                 alt="Falling lemon slices"
                 className="pointer-events-none absolute -bottom-6 left-6 top-10 w-[280px] max-w-none rotate-[2.6deg] select-none object-contain object-top"

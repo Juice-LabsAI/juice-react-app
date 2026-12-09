@@ -1,7 +1,7 @@
-import ad1 from "../../../imports/quick-ads/ad-1.png";
-import ad2 from "../../../imports/quick-ads/ad-2.png";
-import ad3 from "../../../imports/quick-ads/ad-3.png";
-import ad4 from "../../../imports/quick-ads/ad-4.png";
+import ad1 from "../../../imports/quick-ads/ad-1.webp";
+import ad2 from "../../../imports/quick-ads/ad-2.webp";
+import ad3 from "../../../imports/quick-ads/ad-3.webp";
+import ad4 from "../../../imports/quick-ads/ad-4.webp";
 import { CampaignInput } from "../../components/CampaignInput";
 
 /* "One brief, 24 creative angles" (Figma 911:4390): lavender card with a

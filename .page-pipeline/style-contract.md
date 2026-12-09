@@ -206,7 +206,7 @@ No .page-pipeline/config.json breakpoints found; pages use Tailwind v4 defaults 
 ## Iconography & imagery
 - icon set: mostly hand-inlined SVGs, 1.4–2px stroke, `currentColor` or `#444`/`#333`, 12–24px viewBoxes (carets, plus/minus, arrows, mic, check — Nav.tsx:19, FAQ.tsx:37, CampaignInput.tsx:94–129, Compare.tsx:6–34). Lucide React used once at strokeWidth 1.75, white, inside purple badges (Features.tsx:2,79). DS 44-glyph `Icon` set available as secondary for product-surface glyphs.
 - imagery: PNG imports from `src/imports/**`; fixed aspect ratios via `aspect-[w/h]` + `object-cover`; wrapped in `overflow-hidden rounded-[8–14px]` cards; always `draggable={false}` (+ `select-none`); decorative brand props (lemons, can, oranges) absolutely positioned, bleeding off edges with slight rotation, `pointer-events-none` + `aria-hidden`/empty alt; fade-outs via `bg-gradient-to-t from-<section-bg>` overlays; framed media = colored padding box (yellow hero frame, `#7c54d6` ad frames, white 1–2px borders).
-- brand assets referenced: `src/imports/` (hero-v1-poster.png, footer-can.png, jul3/logos/*.png, 5Jun/{agents-ring,jam-visual,creators}.png, d2c/*.png, quick-ads/*.png, waitlist/lemon-stack.png); public/hero.mp4. DS bundle `assets/brand/` available as secondary.
+- brand assets referenced: `src/imports/` (hero-v1-poster.png, footer-can.png, jul3/logos/*.png, 5Jun/{agents-ring,jam-visual,creators}.png, d2c/*.png, quick-ads/*.png, waitlist/lemon-stack.png); public/media/hero-*.mp4 (AV1 + H.264). DS bundle `assets/brand/` available as secondary.
 
 ## Fonts & licenses (from config — restate)
 | family | source | license |

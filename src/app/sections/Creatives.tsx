@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
 import { fadeUp, staggerParent, revealViewport } from "../lib/motion";
-import onbrand1 from "../../imports/jul3/vanish.png";
-import onbrand2 from "../../imports/jul3/fabelle.png";
-import onbrand3 from "../../imports/jul3/swiss.png";
+import onbrand1 from "../../imports/jul3/vanish.webp";
+import onbrand2 from "../../imports/jul3/fabelle.webp";
+import onbrand3 from "../../imports/jul3/swiss.webp";
 
 // All three source images are already the card's 437/375 aspect, so a plain cover fits.
 const CARDS = [
@@ -37,7 +37,7 @@ export default function Creatives() {
           {CARDS.map((c) => (
             <motion.div key={c.label} variants={fadeUp} className="flex flex-col gap-6">
               <div className="overflow-hidden rounded-[14px] transition-transform duration-300 hover:-translate-y-1">
-                <img
+                <img loading="lazy" decoding="async"
                   src={c.img}
                   alt={c.label}
                   className={`aspect-[437/375] w-full ${c.fit}`}

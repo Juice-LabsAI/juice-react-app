@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { fadeUp, revealViewport } from "../lib/motion";
-import agentsRing from "../../imports/5Jun/agents-ring.png";
+import agentsRing from "../../imports/5Jun/agents-ring.webp";
 
 // one word per quadrant; they rotate through the visible (top-left) arc
 const QUADRANTS = [
@@ -61,7 +61,7 @@ export default function AgenticTeam() {
             <motion.div className="absolute inset-0" {...spin(-1, 60)}>
               <Dial />
             </motion.div>
-            <motion.img
+            <motion.img loading="lazy" decoding="async"
               src={agentsRing}
               alt="A ring of Juice agents"
               className="absolute inset-0 h-full w-full select-none"

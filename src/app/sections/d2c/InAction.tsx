@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent, useReducedMotion } from "motion/react";
-import bottle from "../../../imports/d2c/action-bottle.png";
-import pack from "../../../imports/d2c/action-pack.png";
+import bottle from "../../../imports/d2c/action-bottle.webp";
+import pack from "../../../imports/d2c/action-pack.webp";
 
 /* "Let's see in action" (Figma 624:306102). The section pins; the right column
    of steps scrolls inside a fixed window (top/bottom white fades), while the
@@ -263,7 +263,7 @@ export default function InAction() {
             {STEPS.map((s) => (
               <div key={s.n} className="flex flex-col gap-5">
                 <div className="overflow-hidden rounded-xl bg-[#5e25cf]">
-                  <img src={s.img} alt="" className="aspect-[4/3] w-full object-cover" draggable={false} />
+                  <img loading="lazy" decoding="async" src={s.img} alt="" className="aspect-[4/3] w-full object-cover" draggable={false} />
                 </div>
                 <StepBlock step={s} />
               </div>
@@ -288,7 +288,7 @@ export default function InAction() {
               style={{ height: PANEL }}
             >
               {IMAGES.map((src) => (
-                <img
+                <img loading="lazy" decoding="async"
                   key={src}
                   src={src}
                   alt=""

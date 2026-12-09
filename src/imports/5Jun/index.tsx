@@ -24,7 +24,7 @@ import imgEllipse472 from "./92560f13cc87b51c8bbb9e7be68b0177078820e0.png";
 import imgEllipse469 from "./80817f6735fd6754722a399423ae7a80f931163f.png";
 import imgImage391 from "./b5547e5e2ad8c69ac0b45712fa541e20ae0bf22d.png";
 import imgScreenshot20260609At64643Pm1 from "./c27633b05c58af64d9f6882f5bdc9098db84430c.png";
-import imgImage261 from "./dbd1458dc39ff3481e390cd69297b0f6327995c8.png";
+import imgImage261 from "./dbd1458dc39ff3481e390cd69297b0f6327995c8.webp";
 import imgScreenshot20260603At42517Pm1 from "./70ef56817ccd32a86a4670cb9728cf887384125a.png";
 import imgScreenshot20260603At33247Pm1 from "./8a85bbe0ed55e90a6748f8504fa3d3653f86cf8b.png";
 import imgScreenshot20260603At33128Pm1 from "./e4297688f6f32acbfba5daaaf9696d90292cb5ae.png";
@@ -41,7 +41,7 @@ import imgImage474 from "./821cd9ffb671af1716b9a21fb97eddaf53abd7fe.png";
 import imgImage469 from "./21da2076b242ff4c0873a2df9c9ea58242f94917.png";
 import imgImage473 from "./81ec3b701d5de4577d493bd42ca31229dcb3d357.png";
 import imgImage470 from "./9302e6b726a9d8aa01029f8845fd0290d5bf83f3.png";
-import imgImage487 from "./cefd9fc715838eba06f8eff66a58a5bb55b000d7.png";
+import imgImage487 from "./cefd9fc715838eba06f8eff66a58a5bb55b000d7.webp";
 import imgImage18 from "./c98564eb929c9b3d0f3fac55d984737bd5173732.png";
 import imgSub1 from "./c8a2c159161cc8c54ba61944251cea2a35966ff2.png";
 

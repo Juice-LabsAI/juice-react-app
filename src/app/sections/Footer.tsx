@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import Logo from "./Logo";
-import can from "../../imports/footer-can.png";
+import can from "../../imports/footer-can.webp";
 import { openWaitlist } from "../../lib/waitlist";
 
 const BUTTONS = ["Join the Waitlist", /* "About us" — commented out for now */ "Get a Demo"];
@@ -11,7 +11,7 @@ export default function Footer({ lowCan = false }: { lowCan?: boolean }) {
       {/* COLD PRESSED CLARITY can — far right. By default it overlaps up into the
           section above; `lowCan` keeps it tucked at the footer corner for pages
           whose preceding section has content near its bottom edge. */}
-      <img
+      <img loading="lazy" decoding="async"
         src={can}
         alt="Juice — Cold Pressed Clarity can"
         className={`pointer-events-none absolute right-[3%] z-20 w-[132px] rotate-[13deg] select-none sm:right-[2%] sm:w-[clamp(210px,28vw,440px)] lg:right-[4%] ${

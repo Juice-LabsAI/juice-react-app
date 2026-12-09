@@ -6,8 +6,8 @@ import {
   useScroll,
 } from "motion/react";
 import { fadeUp, revealViewport } from "../lib/motion";
-import creatorsImg from "../../imports/5Jun/creativity/creators.png";
-import commerceImg from "../../imports/jul3/pdp.png";
+import creatorsImg from "../../imports/5Jun/creativity/creators.webp";
+import commerceImg from "../../imports/jul3/pdp.webp";
 
 const DESC = "Create content across formats and creative narratives, across the funnel campaigns";
 

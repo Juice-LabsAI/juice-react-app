@@ -1,6 +1,6 @@
-import mini from "../../../imports/quick-ads/mini-electric.png";
-import lemonCluster from "../../../imports/quick-ads/lemon-cluster.png";
-import lemonSliver from "../../../imports/quick-ads/lemon-sliver.png";
+import mini from "../../../imports/quick-ads/mini-electric.webp";
+import lemonCluster from "../../../imports/quick-ads/lemon-cluster.webp";
+import lemonSliver from "../../../imports/quick-ads/lemon-sliver.webp";
 
 /* "Formats for you" (Figma 911:4456): purple section showing the same idea
    rendered as Image / Script / Video, in two numbered showcase rows. */
@@ -10,7 +10,7 @@ function AdCard({ className = "" }: { className?: string }) {
     <div
       className={`shrink-0 overflow-hidden rounded-[8px] border border-white/90 bg-[#7c54d6] p-[4px] ${className}`}
     >
-      <img
+      <img loading="lazy" decoding="async"
         src={mini}
         alt="Generated ad creative"
         className="size-full rounded-[5px] object-cover object-top"
@@ -71,14 +71,14 @@ export default function Formats() {
         }}
       />
       {/* lemons */}
-      <img
+      <img loading="lazy" decoding="async"
         src={lemonSliver}
         alt=""
         aria-hidden
         className="pointer-events-none absolute -top-10 right-0 z-0 w-[clamp(160px,22vw,340px)] select-none"
         draggable={false}
       />
-      <img
+      <img loading="lazy" decoding="async"
         src={lemonCluster}
         alt=""
         aria-hidden

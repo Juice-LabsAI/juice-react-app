@@ -1,4 +1,4 @@
-import mini from "../../../imports/quick-ads/mini-electric.png";
+import mini from "../../../imports/quick-ads/mini-electric.webp";
 
 /* "Adapt your ideas in multiple orientations" (Figma 928:13932): one Original
    creative beside the same creative auto-resized into several formats. Frame
@@ -20,7 +20,7 @@ function AdCard({ w, h, label }: Card) {
         className="overflow-hidden rounded-[8px] border border-white bg-[#7c54d6] p-[3px]"
         style={{ width: w, height: h }}
       >
-        <img
+        <img loading="lazy" decoding="async"
           src={mini}
           alt="Adapted ad creative"
           className="size-full rounded-[6px] object-cover object-top"

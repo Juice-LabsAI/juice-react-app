@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { onOpenWaitlist } from "../../lib/waitlist";
 import { supabase } from "../../lib/supabase";
-import lemonStack from "../../imports/waitlist/lemon-stack.png";
+import lemonStack from "../../imports/waitlist/lemon-stack.webp";
 
 // Task 1 — "Join the waitlist" popup (Figma node 1123-1136) with its success
 // state (node 1123-1121). Mounted once at the app root (main.tsx); opened from
@@ -161,10 +161,10 @@ export default function WaitlistPopup() {
           /* ---------------- success state (node 1123-1121) ---------------- */
           <div className="relative min-h-[380px] overflow-hidden bg-[#FFE94D] px-6 py-16 text-center sm:px-10">
             {/* lemon slices framing the corners */}
-            <img src={lemonStack} alt="" aria-hidden className="pointer-events-none absolute -left-16 -top-10 w-[190px] -rotate-[18deg] select-none sm:-left-10 sm:w-[220px]" draggable={false} />
-            <img src={lemonStack} alt="" aria-hidden className="pointer-events-none absolute -right-16 -top-8 w-[180px] rotate-[150deg] select-none sm:-right-8 sm:w-[210px]" draggable={false} />
-            <img src={lemonStack} alt="" aria-hidden className="pointer-events-none absolute -bottom-14 -left-12 w-[180px] rotate-[24deg] select-none sm:-bottom-16 sm:w-[210px]" draggable={false} />
-            <img src={lemonStack} alt="" aria-hidden className="pointer-events-none absolute -bottom-12 -right-14 w-[190px] -rotate-[150deg] select-none sm:-right-6 sm:w-[220px]" draggable={false} />
+            <img loading="lazy" decoding="async" src={lemonStack} alt="" aria-hidden className="pointer-events-none absolute -left-16 -top-10 w-[190px] -rotate-[18deg] select-none sm:-left-10 sm:w-[220px]" draggable={false} />
+            <img loading="lazy" decoding="async" src={lemonStack} alt="" aria-hidden className="pointer-events-none absolute -right-16 -top-8 w-[180px] rotate-[150deg] select-none sm:-right-8 sm:w-[210px]" draggable={false} />
+            <img loading="lazy" decoding="async" src={lemonStack} alt="" aria-hidden className="pointer-events-none absolute -bottom-14 -left-12 w-[180px] rotate-[24deg] select-none sm:-bottom-16 sm:w-[210px]" draggable={false} />
+            <img loading="lazy" decoding="async" src={lemonStack} alt="" aria-hidden className="pointer-events-none absolute -bottom-12 -right-14 w-[190px] -rotate-[150deg] select-none sm:-right-6 sm:w-[220px]" draggable={false} />
 
             <div className="relative z-10 mx-auto flex max-w-[560px] flex-col items-center py-6">
               <h2

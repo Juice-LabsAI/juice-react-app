@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { fadeUp, revealViewport } from "../lib/motion";
-import jamVisual from "../../imports/5Jun/jam-visual.png";
+import jamVisual from "../../imports/5Jun/jam-visual.webp";
 
 export default function Jam() {
   return (
@@ -25,7 +25,7 @@ export default function Jam() {
 
           {/* right: stacked citrus + "Create. Iterate. Inspire. Mutate. Jam." (one image
               so the slices and words stay aligned exactly as designed) */}
-          <motion.img
+          <motion.img loading="lazy" decoding="async"
             src={jamVisual}
             alt="Create. Iterate. Inspire. Mutate. Jam. — beside a balanced stack of citrus slices"
             initial={{ opacity: 0, y: 30 }}

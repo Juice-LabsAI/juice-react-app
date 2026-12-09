@@ -19,5 +19,4 @@ Website image assets/
 .page-pipeline/runs/*/screenshots/
 
 public/*.mp4
-# …except the hero spotlight video, which Vercel serves directly (kept small, ~10MB).
-!public/hero.mp4
+# The hero spotlight video lives in public/media/ (not matched above) — see public/README.md.

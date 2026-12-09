@@ -1,5 +1,5 @@
-import juice from "../../imports/5Jun/dbd1458dc39ff3481e390cd69297b0f6327995c8.png";
-import shot from "../../imports/5Jun/hero-dashboard.png";
+import juice from "../../imports/5Jun/dbd1458dc39ff3481e390cd69297b0f6327995c8.webp";
+import shot from "../../imports/5Jun/hero-dashboard.webp";
 
 type Item = { title: string; desc: string };
 
@@ -88,14 +88,14 @@ export function SolutionsMenu() {
 
         {/* What is JuiceAI? card */}
         <div className="relative mt-1 flex items-center justify-between gap-4 overflow-hidden rounded-xl bg-[#333537] pl-6">
-          <img
+          <img loading="lazy" decoding="async"
             src={juice}
             alt=""
             className="pointer-events-none absolute -left-6 -bottom-4 h-[120px] w-auto opacity-90"
             draggable={false}
           />
           <p className="relative z-10 ml-[150px] font-body text-2xl font-medium text-white">What is JuiceAI?</p>
-          <img src={shot} alt="" className="h-[110px] w-auto rounded-l-lg object-cover" draggable={false} />
+          <img loading="lazy" decoding="async" src={shot} alt="" className="h-[110px] w-auto rounded-l-lg object-cover" draggable={false} />
         </div>
       </div>
     </div>

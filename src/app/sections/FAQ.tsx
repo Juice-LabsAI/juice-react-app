@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { fadeUp, revealViewport } from "../lib/motion";
-import orange from "../../imports/5Jun/cefd9fc715838eba06f8eff66a58a5bb55b000d7.png";
+import orange from "../../imports/5Jun/cefd9fc715838eba06f8eff66a58a5bb55b000d7.webp";
 
 const FAQS = [
   {
@@ -87,7 +87,7 @@ export default function FAQ() {
       <div className="container-juice">
         <div className="relative overflow-hidden rounded-t-xl bg-[#ffd950] px-6 py-16 sm:px-12 sm:py-24">
           {/* half-orange anchored to the bottom-left, clipped by the card */}
-          <img
+          <img loading="lazy" decoding="async"
             src={orange}
             alt=""
             className="pointer-events-none absolute -bottom-12 left-6 hidden aspect-[382/374] w-[300px] select-none object-fill sm:left-12 lg:block"

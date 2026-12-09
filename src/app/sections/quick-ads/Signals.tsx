@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import signalsAd from "../../../imports/quick-ads/signals-ad.png";
+import signalsAd from "../../../imports/quick-ads/signals-ad.webp";
 
 /* "Signals that power each ad" (Figma 911:13348): a left-to-right flow —
    Signals stream into a hub diamond; Insights are derived; the insight currently
@@ -306,7 +306,7 @@ export default function Signals() {
           {/* Ads stage */}
           <div className="relative z-10 flex items-stretch gap-5">
             <div ref={adRef} className="h-[539px] w-[375px] overflow-hidden rounded-[11px] bg-[#c3c3c3]">
-              <img src={signalsAd} alt="Generated MINI Cooper ad" className="size-full object-cover" draggable={false} />
+              <img loading="lazy" decoding="async" src={signalsAd} alt="Generated MINI Cooper ad" className="size-full object-cover" draggable={false} />
             </div>
             <div className="flex items-end">
               <VLabel>Ads</VLabel>
@@ -342,7 +342,7 @@ export default function Signals() {
           <div>
             <p className="mb-4 font-body text-2xl font-extrabold text-[#444]">Ads</p>
             <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-[11px] bg-[#c3c3c3]">
-              <img src={signalsAd} alt="Generated MINI Cooper ad" className="w-full object-cover" draggable={false} />
+              <img loading="lazy" decoding="async" src={signalsAd} alt="Generated MINI Cooper ad" className="w-full object-cover" draggable={false} />
             </div>
           </div>
         </div>

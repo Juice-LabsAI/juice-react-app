@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
-import products from "../../../imports/d2c/hero-products-card.png";
-import woman from "../../../imports/d2c/hero-woman-card.png";
+import products from "../../../imports/d2c/hero-products-card.webp";
+import woman from "../../../imports/d2c/hero-woman-card.webp";
 
 /* D2C hero (Figma 624:305036). The headline runs large on the left; on desktop
    its last line ("launch toolkit") deliberately overlaps the product card and
