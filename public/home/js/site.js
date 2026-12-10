@@ -468,7 +468,7 @@
      The first trio is in the HTML. Every 4.9 s the three cards flip in turn, left to right, to the next one
      (the segment under the row fills as the clock; its animationend moves on). Search queries type themselves in. Hover or keyboard focus pauses,
      so does scrolling the hero off screen; a dot jumps to that trio. Reduced motion: no autoplay, the dots
-     still switch (instantly). All seven are the invented demo brand mizzle, global audience. */
+     still switch (instantly). Seven sectors, seven invented brands (mizzle is the beauty one), global audience. */
   (() => {
     const row = $('.hero .hx'), dotsEl = $('.hero .hx__dots');
     if (!row || !dotsEl) return;
@@ -484,29 +484,29 @@
       trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
       qa: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4"/><path d="M12 17h.01"/>'
     };
-    const G = '/home/assets/mizzle/hero/';
+    const G = '/home/assets/hero/';
     const T = [
-      { src: 'Search', c: 'var(--lilac)', ic: 'search', meta: '7:42 am', q: 'why does my hair frizz the second i step outside',
-        ins: 'Nobody wants perfect hair. <b>They want hair that survives the commute.</b>',
-        img: 'pick-office-6pm.jpg', alt: "mizzle ad: a woman in a mustard blazer at her laptop in a sunlit office, hair still smooth; hook 'still smooth at 6pm.'" },
+      { src: 'Search', c: 'var(--lilac)', ic: 'search', meta: '11:48 pm', q: 'high protein dinner delivered after 11pm',
+        ins: 'Late shifts eat dinner at midnight. <b>They want real food, not fast food.</b>',
+        img: '1-food.jpg', alt: "Night Bowl ad: a woman sets down a steaming grain bowl in a night kitchen, city lights behind; hook 'real dinner. after midnight.'" },
       { src: 'Reddit', c: 'var(--coral)', ic: 'reddit', meta: 'r/curlyhair', q: 'tried 5 serums this year. every one is greasy by lunch',
         ins: 'Nobody needs another serum. <b>They’re tired of trying them.</b>',
-        img: 'pick-serum-5.jpg', alt: "mizzle carousel card: four crossed-out serum bottles and Rain Check on terracotta; hook 'serum #5 is the last one you’ll try.'" },
-      { src: 'Weather', c: 'var(--sky)', ic: 'weather', meta: 'London', q: '94% humidity, and rain every day this week',
-        ins: 'Frizz follows the forecast. <b>Speak up on the days it rains.</b>',
-        img: 'pick-humidity-94.jpg', alt: "mizzle ad on navy: 'humidity: 94%. frizz: handled.' with the Rain Check bottle" },
-      { src: 'Comments', c: 'var(--rose)', ic: 'comment', meta: 'on a reel', q: 'how is your hair still like that at 11pm??',
-        ins: 'Nobody checks their hair at 9am. <b>They check it at 11pm.</b>',
-        img: 'pick-11pm.jpg', alt: "mizzle ad: a woman with curly hair by a waterfront at night; hook '11pm. still smooth.'" },
-      { src: 'Forum', c: 'var(--mint)', ic: 'forum', meta: 'parents forum', q: 'new dad here. i get two minutes for my hair, max',
-        ins: 'New parents don’t want a routine. <b>They want one step.</b>',
-        img: 'pick-new-dad.jpg', alt: "mizzle ad: a father with a baby in a carrier reaching for Rain Check on a hallway shelf; hook 'no time for frizz. two drops, done.'" },
-      { src: 'Trends', c: 'var(--mango)', ic: 'trend', meta: 'this week', q: '“wedding guest hair humidity”, up 3× since May',
-        ins: 'Wedding season is humidity season. <b>Hair has to last the night.</b>',
-        img: 'pick-wedding.jpg', alt: "mizzle ad: a wedding guest in fuchsia dancing; hook 'wedding sweat? hair’s fine.'" },
-      { src: 'Q&A', c: '#D9D5F7', ic: 'qa', meta: 'product page', q: 'will it last a full day on campus, 9 to 5?',
-        ins: 'Students won’t restyle at lunch. <b>Hair has to last the timetable.</b>',
-        img: 'pick-campus.jpg', alt: "mizzle ad: a student in a violet hoodie under an umbrella on a rainy campus; hook 'lecture at 9. lab at 4. hair still good.'" }
+        img: '2-beauty.jpg', alt: "mizzle carousel card: four crossed-out serum bottles and Rain Check on terracotta; hook 'serum #5 is the last one you’ll try.'" },
+      { src: 'Weather', c: 'var(--sky)', ic: 'weather', meta: 'Seattle', q: '14 days of rain in the forecast. again.',
+        ins: 'Grey weeks sell sunshine. <b>Pitch the escape on the rainy days.</b>',
+        img: '3-travel.jpg', alt: "Wayfare ad: a woman in a yellow raincoat walks out of a turquoise sea; hook '14 days of rain? 4 hours to sun.'" },
+      { src: 'Comments', c: 'var(--rose)', ic: 'comment', meta: 'on a reel', q: 'why am i always wide awake at 3am',
+        ins: 'They’ve heard every sleep tip. <b>They want 3am to feel quieter.</b>',
+        img: '4-wellness.jpg', alt: "Calmwave ad: a man asleep in a soft headband in a dusky mauve bedroom; hook '3am, but calmer.'" },
+      { src: 'Forum', c: 'var(--mint)', ic: 'forum', meta: 'money forum', q: 'just found 9 subscriptions i forgot i pay for',
+        ins: 'People don’t leak money on big things. <b>They leak it on small ones.</b>',
+        img: '5-finance.jpg', alt: "Pocketwise ad on mint: a phone listing subscriptions, three crossed off; hook 'found: $47 a month.'" },
+      { src: 'Trends', c: 'var(--mango)', ic: 'trend', meta: 'this summer', q: '“EV road trip charging stops”, up 3× since June',
+        ins: 'Range isn’t the worry any more. <b>The stops are.</b>',
+        img: '6-automotive.jpg', alt: "Kestrel Motors ad: a driver with a coffee beside an electric car charging on a sunset coast; hook '480 km. one coffee stop.'" },
+      { src: 'Q&A', c: '#D9D5F7', ic: 'qa', meta: 'product page', q: 'is this ok for a 12 year old dog with a sensitive tummy?',
+        ins: 'Owners don’t shop for dog food. <b>They shop for their dog’s age.</b>',
+        img: '7-pet-care.jpg', alt: "Pebble Paws ad on cherry red: a grey-muzzled golden retriever beside a bowl and a bag of food; hook 'made for year 12.'" }
     ];
     const N = T.length;
     let cur = 0, busy = false, typing = 0;
