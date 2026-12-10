@@ -17,7 +17,9 @@
   to = "/pov/genz-india/index.html"
   status = 200
 
+# "/" is the static v2 homepage (dist/index.html, see scripts/home-swap.mjs);
+# every React route loads the app shell from app.html.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/app.html"
   status = 200

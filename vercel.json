@@ -19,6 +19,6 @@
   ],
   "rewrites": [
     { "source": "/pov/genz-india", "destination": "/pov/genz-india/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(.*)", "destination": "/app.html" }
   ]
 }

@@ -11,13 +11,44 @@
   import PovGenzIndia from "./app/PovGenzIndia.tsx";
   import TermsConditions from "./app/TermsConditions.tsx";
   import PrivacyPolicy from "./app/PrivacyPolicy.tsx";
-  import WaitlistPopup from "./app/sections/WaitlistPopup.tsx";
+  import WaitlistPopup, { BOOK_A_DEMO_PATH } from "./app/sections/WaitlistPopup.tsx";
+  import { useEffect } from "react";
+  import { openWaitlist } from "./lib/waitlist";
   import "./styles/index.css";
+
+  // "/" is the static v2 homepage in production (public/home/, moved into place by
+  // scripts/home-swap.mjs). A client-side link to "/" from a React page would
+  // otherwise render the old React homepage, so do a full load instead. In dev
+  // (vite serves the React shell at "/") the old homepage still renders.
+  function HomeRoute() {
+    if (import.meta.env.PROD) {
+      window.location.replace("/");
+      return null;
+    }
+    return <App />;
+  }
+
+  // /book-a-demo opens the waitlist popup on an empty page. The v2 homepage loads
+  // it as /book-a-demo?embed=1 in a transparent iframe over itself, so the page
+  // background must stay see-through there.
+  function BookADemo() {
+    useEffect(() => {
+      if (window.parent !== window) {
+        document.documentElement.style.background = "transparent";
+        document.body.style.background = "transparent";
+      }
+      // WaitlistPopup (a later sibling) subscribes in its own effect, after this one.
+      const t = setTimeout(openWaitlist, 0);
+      return () => clearTimeout(t);
+    }, []);
+    return null;
+  }
 
   createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />} />
+        <Route path="/" element={<HomeRoute />} />
+        <Route path={BOOK_A_DEMO_PATH} element={<BookADemo />} />
         <Route path="/d2c" element={<D2C />} />
         <Route path="/quick-ads" element={<QuickAds />} />
         <Route path="/creators" element={<Creators />} />

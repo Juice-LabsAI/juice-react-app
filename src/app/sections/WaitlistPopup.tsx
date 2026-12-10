@@ -16,7 +16,7 @@ const ARCHIVO_BLACK = "'Archivo Black', system-ui, sans-serif";
 
 // Flowing yellow ribbons (the exact Figma export was a single self-crossing path
 // that looped messily through the heading; these clean curves frame the text).
-function Ribbons() {
+function Ribbons({ stroke = "#FFD950" }: { stroke?: string }) {
   return (
     <svg
       viewBox="0 0 400 440"
@@ -24,7 +24,7 @@ function Ribbons() {
       className="pointer-events-none absolute inset-0 h-full w-full"
       aria-hidden
     >
-      <g stroke="#FFD950" fill="none" strokeLinecap="round">
+      <g stroke={stroke} fill="none" strokeLinecap="round">
         {/* sweep across the top */}
         <path d="M -60 96 C 120 22, 300 70, 500 -30" strokeWidth="40" opacity="0.9" />
         {/* ribbon curving down the right side */}
@@ -48,7 +48,16 @@ const inputCss =
 const cls = (err?: string) =>
   `${inputCss} ${err ? "border-[#f46c6c] focus:border-[#e0483f]" : "border-[#212121]/10 focus:border-[#212121]/35"}`;
 
+// The v2 static homepage opens this popup by loading /book-a-demo?embed=1 in a
+// transparent full-screen iframe (public/home/js/site.js). On that route the
+// popup takes the v2 palette (mango, coral) and, when closed, tells the parent
+// page to remove the iframe; opened directly, closing goes back to the homepage.
+export const BOOK_A_DEMO_PATH = "/book-a-demo";
+const isDemoRoute = () => typeof window !== "undefined" && window.location.pathname === BOOK_A_DEMO_PATH;
+const isEmbedded = () => typeof window !== "undefined" && window.parent !== window;
+
 export default function WaitlistPopup() {
+  const v2 = isDemoRoute();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
@@ -63,7 +72,12 @@ export default function WaitlistPopup() {
   // Open when any "Join the waitlist" trigger fires.
   useEffect(() => onOpenWaitlist(() => setOpen(true)), []);
 
-  const close = () => setOpen(false);
+  const close = () => {
+    setOpen(false);
+    if (!isDemoRoute()) return;
+    if (isEmbedded()) window.parent.postMessage("juice:waitlist-closed", window.location.origin);
+    else window.location.assign("/");
+  };
 
   // Reset the form a moment after closing so a reopened popup is fresh (but the
   // success/exit isn't visibly wiped mid-fade).
@@ -159,7 +173,7 @@ export default function WaitlistPopup() {
 
         {done ? (
           /* ---------------- success state (node 1123-1121) ---------------- */
-          <div className="relative min-h-[380px] overflow-hidden bg-[#FFE94D] px-6 py-16 text-center sm:px-10">
+          <div className={`relative min-h-[380px] overflow-hidden ${v2 ? "bg-[#F9DE94]" : "bg-[#FFE94D]"} px-6 py-16 text-center sm:px-10`}>
             {/* lemon slices framing the corners */}
             <img loading="lazy" decoding="async" src={lemonStack} alt="" aria-hidden className="pointer-events-none absolute -left-16 -top-10 w-[190px] -rotate-[18deg] select-none sm:-left-10 sm:w-[220px]" draggable={false} />
             <img loading="lazy" decoding="async" src={lemonStack} alt="" aria-hidden className="pointer-events-none absolute -right-16 -top-8 w-[180px] rotate-[150deg] select-none sm:-right-8 sm:w-[210px]" draggable={false} />
@@ -194,8 +208,8 @@ export default function WaitlistPopup() {
             {/* coral panel with ribbons + heading. On narrow screens it's a top
                 banner (fixed min-height so the ribbon keeps a sane aspect); on lg it
                 becomes the left column and stretches to the form's height. */}
-            <div className="relative flex min-h-[168px] shrink-0 items-center overflow-hidden bg-[#f46c6c] px-7 py-8 sm:min-h-[200px] lg:min-h-0 lg:w-[40%] lg:rounded-r-[44px] lg:px-10 lg:py-14">
-              <Ribbons />
+            <div className={`relative flex min-h-[168px] shrink-0 items-center overflow-hidden ${v2 ? "bg-[#F08A5D]" : "bg-[#f46c6c]"} px-7 py-8 sm:min-h-[200px] lg:min-h-0 lg:w-[40%] lg:rounded-r-[44px] lg:px-10 lg:py-14`}>
+              <Ribbons stroke={v2 ? "#F5C24C" : "#FFD950"} />
               <h2
                 style={{ fontFamily: ARCHIVO_BLACK }}
                 className="relative z-10 text-[clamp(1.9rem,6vw,3.4rem)] uppercase leading-[0.95] tracking-[-0.02em] text-white"
