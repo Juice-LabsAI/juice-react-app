@@ -118,8 +118,8 @@ mark{background:none;color:inherit}
 .hx__lab span{opacity:.45}
 .hx__step>article{align-self:center}
 .hx__link{flex:none;position:relative;width:calc(110 * var(--u));align-self:stretch}
-.hx__link::before{content:"";position:absolute;left:calc(16 * var(--u));right:calc(16 * var(--u));top:calc(100% - 255 * var(--u) / 2);border-top:1px solid #B8B8B8}
-.hx__link::after{content:"";position:absolute;right:calc(16 * var(--u));top:calc(100% - 255 * var(--u) / 2);width:6px;height:6px;border-top:1px solid #B8B8B8;border-right:1px solid #B8B8B8;transform:translate(0,-50%) rotate(45deg);transform-origin:75% 25%}
+.hx__link::before{content:"";position:absolute;left:calc(16 * var(--u));right:calc(16 * var(--u) + .6px);top:calc(100% - 255 * var(--u) / 2);border-top:1px solid #B8B8B8}
+.hx__link::after{content:"";position:absolute;right:calc(16 * var(--u));top:calc(100% - 255 * var(--u) / 2 + .5px);width:7px;height:12px;transform:translateY(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' fill='none' stroke='%23B8B8B8' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M.6.6 6.4 6 .6 11.4'/%3E%3C/svg%3E") no-repeat center/100% 100%}
 .hx__sig,.hx__ins{border:1px solid rgba(193,193,193,.53);border-radius:max(10px,calc(12 * var(--u)));box-shadow:0 calc(15 * var(--u)) calc(38 * var(--u)) rgba(0,0,0,.1)}
 .hx__sig{background:#fff;padding:calc(24.6 * var(--u)) calc(26.4 * var(--u));display:grid;gap:calc(17 * var(--u))}
 .hx__head{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -152,8 +152,8 @@ mark{background:none;color:inherit}
   .hx__ins{min-height:0;padding:22px 24px}
   .hx__ins p{font-size:20px}
   .hx__link{width:auto;height:44px;align-self:center}
-  .hx__link::before{left:50%;right:auto;top:8px;bottom:8px;border-top:0;border-left:1px solid #B8B8B8}
-  .hx__link::after{left:50%;right:auto;top:auto;bottom:8px;transform:translate(-50%,0) rotate(135deg);transform-origin:50% 50%;translate:-.5px 0}
+  .hx__link::before{left:50%;right:auto;top:8px;bottom:8.6px;border-top:0;border-left:1px solid #B8B8B8}
+  .hx__link::after{left:calc(50% + .5px);right:auto;top:auto;bottom:8px;width:12px;height:7px;transform:translateX(-50%);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' fill='none' stroke='%23B8B8B8' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M.6.6 6 6.4 11.4.6'/%3E%3C/svg%3E")}
   .hero__yours{margin-top:40px}
 }
 /* short desktop screens: tighter gaps so the example and its link stay in the first screen */
