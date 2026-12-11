@@ -236,7 +236,7 @@
     const eqS = SC ? $$('.eq-line span', SC) : [], detS = SC && $('.scale__detail', SC);
     const NI = ims.length;
     const DETAILS_C = [
-      'Six insights, one from each kind of source.',
+      'Six creatives, one for each signal.',
       'Eight formats: story ad, carousel, banner, creator brief, hook script, UGC video, product page, packaging.',
       'Four languages: English, Español, Français, 日本語.',
       'Three audiences: students, new parents, office workers.',
@@ -562,16 +562,19 @@
       preload((n + 1) % N);
     }
     dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-    // the current dot's fill animation is the clock
-    dotsEl.addEventListener('animationend', e => { if (e.target.getAttribute('aria-current') === 'true') go((cur + 1) % N); });
+    // the current dash's fill animation is the clock; if a flip is still running when it ends, move on right after
+    const next = () => busy ? setTimeout(next, 120) : go((cur + 1) % N);
+    dotsEl.addEventListener('animationend', e => { if (e.target.getAttribute('aria-current') === 'true') next(); });
 
-    // pause: hover (real pointers only), keyboard focus inside the row or the dots, hero off screen
+    // pause: hover (real pointers only), KEYBOARD focus inside the row or the dots, hero off screen.
+    // (2026-12-11: a mouse click used to leave focus on the dot and pause the carousel for good.)
     const why = new Set();
     const set = (k, on) => { on ? why.add(k) : why.delete(k); dotsEl.classList.toggle('is-paused', why.size > 0); };
     if (window.matchMedia('(hover:hover)').matches) {
       [row, dotsEl].forEach(el => { el.addEventListener('pointerenter', () => set('hover', true)); el.addEventListener('pointerleave', () => set('hover', false)); });
     }
-    [row, dotsEl].forEach(el => { el.addEventListener('focusin', () => set('focus', true)); el.addEventListener('focusout', () => set('focus', false)); });
+    const kbFocus = e => { try { return e.target.matches(':focus-visible'); } catch (_) { return false; } };
+    [row, dotsEl].forEach(el => { el.addEventListener('focusin', e => set('focus', kbFocus(e))); el.addEventListener('focusout', () => set('focus', false)); });
     new IntersectionObserver(es => set('off', !es[0].isIntersecting)).observe(row);
     // don't start the clock until the hero's own entrance has played
     set('intro', true);
