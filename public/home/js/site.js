@@ -242,17 +242,17 @@
       'Three audiences: students, new parents, office workers.',
       'Every piece is scored and checked against your brand rules before it goes out.'
     ];
-    // 2026-12-10: the mizzle demo brand (content-plan/HANDOVER.md). The first six tiles are the Signals C images
-    // themselves; the extras are 720x900 (4:5) crops in /home/assets/mizzle/global/scale/ (content-plan HANDOVER order), ordered so no two neighbours share a colour.
+    // 2026-12-24: the Swirrl demo brand (content-plan/swirrl/). The first six tiles are the Signals C images
+    // themselves; the extras are 720x900 (4:5) crops in /home/assets/swirrl/scale/, ordered so no two neighbours share a colour.
     // Scale's first six are the fly-in copies (4:5 versions), so the tall, wide and square ads stay whole in its 4:5 tiles
     const SIX = $$('.fly img', JC.parentElement).map(el => el.getAttribute('src'));
-    const EXTRA = ['c1-story-ad', 'c2-carousel', 'pillar-performance-ad', 's-col-navy-stat', 's-g-col-red-bus', 'pillar-social-reel',
-      'c4-ugc-video', 's-g-col-teal-bathroom', 's-g-col-green-garden', 's-g-es-cafe', 's-g-col-taxi-yellow', 's-g-col-mono-rain',
-      's-packaging-carton', 's-qa-desk-lotion-mistake', 's-g-col-fuchsia-wedding', 's-g-col-coral-review', 's-hook-script', 's-g-col-sage-notes',
-      's-col-kraft-postit', 's-g-student-campus', 's-g-pt-bus-shelter', 's-g-silver-terracotta', 's-g-office-6pm', 's-g-parent-dad',
-      's-g-fr-boulevard', 's-g-ja-umbrella', 'hero-story-finished', 'c3-creator-brief', 's-g-col-night-promenade', 's-qa-ditch-the-seven-steps'];
-    const ALL = SIX.concat(EXTRA.map(f => '/home/assets/mizzle/global/scale/' + f + '.jpg'));
-    const GLYPH = ['Aa', 'Ñ', 'Ç', 'あ'], AUD = ['#F5C24C', '#B49CF6', '#F08A5D'];
+    const EXTRA = ['beanie', 'carousel-yardsale', 'creator-clawclip', 'office-camera-on', 'same-curls', 'ja-kakusanai',
+      'iron-for-shirts', 'dance-floor', 'fr-pas-frisottes', 'es-sin-plancha', 'hook-script', 'parent-nap-time',
+      'qa-claw-clip', 'story-photobooth', 'passport', 'fr-deux-flacons', 'ugc-lift', 'one-song',
+      'window-down', 'qa-school-photo', 'triangles', 'woke-up-late', 'parent-one-hand', 'student-shared-shower',
+      'qa-sunday-reclaimed', 'packaging', 'office-helmet-off', 'qa-slippery-shower', 'quit-list', 'qa-butter-scale'];
+    const ALL = SIX.concat(EXTRA.map(f => '/home/assets/swirrl/scale/' + f + '.jpg'));
+    const GLYPH = ['Aa', 'Ñ', 'Ç', 'あ'], AUD = ['#F7D163', '#865BF6', '#ED7041'];
     const BIG = [], SMALL = [];
     function prerender(img, w, name) {
       const h = Math.round(w * 1.25), c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -392,8 +392,8 @@
   (() => {
     const hero = $('#top'), layer = hero && $('.hero__bg', hero), copy = hero && $('.hero__copy', hero);
     if (!layer || !copy) return;
-    const DEEP = [124, 92, 226], INK = [20, 20, 20];
-    const POOLS = [[180, 156, 246], [245, 194, 76], [143, 214, 189], [142, 197, 244]];
+    const DEEP = [134, 91, 246], INK = [20, 20, 20];
+    const POOLS = [[134, 91, 246], [247, 209, 99], [125, 191, 162], [129, 192, 239]];
     const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
     const mix = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
     const cv = document.createElement('canvas'), cx = cv.getContext('2d');
@@ -464,11 +464,11 @@
     }, reduce ? 0 : 1400));
   })();
 
-  /* ---------- hero examples: seven Signal → Insight → Content trios (2026-12-10) ----------
+  /* ---------- hero examples: three Signal → Insight → Content trios (the CEO's, 2026-12-24; the seven earlier ones were removed) ----------
      The first trio is in the HTML. Every 4.9 s the three cards flip in turn, left to right, to the next one
      (the segment under the row fills as the clock; its animationend moves on). Search queries type themselves in. Hover or keyboard focus pauses,
      so does scrolling the hero off screen; a dot jumps to that trio. Reduced motion: no autoplay, the dots
-     still switch (instantly). Seven sectors, seven invented brands (mizzle is the beauty one), global audience. */
+     still switch (instantly). Three invented brands: Foamo (toothpaste), Tillwell (insurance), Butterby (cookies). */
   (() => {
     const row = $('.hero .hx'), dotsEl = $('.hero .hx__dots');
     if (!row || !dotsEl) return;
@@ -482,31 +482,23 @@
       comment: '<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-4.9A8.5 8.5 0 1 1 21 11.5z"/>',
       forum: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14a5 5 0 0 1 5.5 5"/>',
       trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
-      qa: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4"/><path d="M12 17h.01"/>'
+      qa: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4"/><path d="M12 17h.01"/>',
+      creator: '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+      meme: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 15a4.5 4.5 0 0 0 7 0"/>',
+      music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'
     };
-    const G = '/home/assets/hero/';
+    const G = '/home/assets/hero-v4/';
     const T = [
-      { src: 'Search', c: 'var(--lilac)', ic: 'search', meta: '11:48 pm', q: 'high protein dinner delivered after 11pm',
-        ins: 'Late shifts eat dinner at midnight. <b>They want real food, not fast food.</b>',
-        img: '1-food.jpg', alt: "Night Bowl ad: a woman sets down a steaming grain bowl in a night kitchen, city lights behind; hook 'real dinner. after midnight.'" },
-      { src: 'Reddit', c: 'var(--coral)', ic: 'reddit', meta: 'r/curlyhair', q: 'tried 5 serums this year. every one is greasy by lunch',
-        ins: 'Nobody needs another serum. <b>They’re tired of trying them.</b>',
-        img: '2-beauty.jpg', alt: "mizzle carousel card: four crossed-out serum bottles and Rain Check on terracotta; hook 'serum #5 is the last one you’ll try.'" },
-      { src: 'Weather', c: 'var(--sky)', ic: 'weather', meta: 'Seattle', q: '14 days of rain in the forecast. again.',
-        ins: 'Grey weeks sell sunshine. <b>Pitch the escape on the rainy days.</b>',
-        img: '3-travel.jpg', alt: "Wayfare ad: a woman in a yellow raincoat walks out of a turquoise sea; hook '14 days of rain? 4 hours to sun.'" },
-      { src: 'Comments', c: 'var(--rose)', ic: 'comment', meta: 'on a reel', q: 'why am i always wide awake at 3am',
-        ins: 'They’ve heard every sleep tip. <b>They want 3am to feel quieter.</b>',
-        img: '4-wellness.jpg', alt: "Calmwave ad: a man asleep in a soft headband in a dusky mauve bedroom; hook '3am, but calmer.'" },
-      { src: 'Forum', c: 'var(--mint)', ic: 'forum', meta: 'money forum', q: 'just found 9 subscriptions i forgot i pay for',
-        ins: 'People don’t leak money on big things. <b>They leak it on small ones.</b>',
-        img: '5-finance.jpg', alt: "Pocketwise ad on mint: a phone listing subscriptions, three crossed off; hook 'found: $47 a month.'" },
-      { src: 'Trends', c: 'var(--mango)', ic: 'trend', meta: 'this summer', q: '“EV road trip charging stops”, up 3× since June',
-        ins: 'Range isn’t the worry any more. <b>The stops are.</b>',
-        img: '6-automotive.jpg', alt: "Kestrel Motors ad: a driver with a coffee beside an electric car charging on a sunset coast; hook '480 km. one coffee stop.'" },
-      { src: 'Q&A', c: '#D9D5F7', ic: 'qa', meta: 'product page', q: 'is this ok for a 12 year old dog with a sensitive tummy?',
-        ins: 'Owners don’t shop for dog food. <b>They shop for their dog’s age.</b>',
-        img: '7-pet-care.jpg', alt: "Pebble Paws ad on cherry red: a grey-muzzled golden retriever beside a bowl and a bag of food; hook 'made for year 12.'" }
+      // the CEO's three examples (2026-12-24); insights and ads word for word, the signals shortened to fit 2–3 lines
+      { src: 'TikTok', c: 'var(--rose)', ic: 'comment', meta: 'comment', q: 'not me adding toothpaste to my GRWM. mint latte flavour, basically skincare',
+        ins: 'Brushing is now part of <b>how Gen Z shows who they are.</b>',
+        img: '9-toothpaste.jpg', alt: "Foamo toothpaste ad in a pink bathroom: a smiling woman in a pink headband holds up a violet Foamo tube and a toothbrush; hook 'The last step of your GRWM. The first thing they see.'" },
+      { src: 'Reddit', c: 'var(--coral)', ic: 'reddit', meta: 'post', q: 'policy approved in 2 mins. claim denied a year later. it was asthma',
+        ins: 'The scariest part is not the accident. <b>It is finding out a year later.</b>',
+        img: '8-insurance.jpg', alt: "Tillwell health insurance ad in green: a desk calendar showing day 1 beside a blue inhaler and a yellow mug; hook 'Know on day one, not day 365.' and 'Pre-existing conditions get cleared when you buy.'" },
+      { src: 'TikTok', c: 'var(--rose)', ic: 'comment', meta: 'comment', q: 'why does everything have protein now. I just want a normal cookie',
+        ins: 'People are tired of food that is optimised. <b>They want permission to just enjoy a treat.</b>',
+        img: '10-cookies.jpg', alt: "Butterby ad on yellow: two hands pull apart a thick chocolate chip cookie, melted chocolate stretching; hook '0g protein. 100% cookie.'" }
     ];
     const N = T.length;
     let cur = 0, busy = false, typing = 0;
@@ -531,7 +523,7 @@
     const dots = $$('.hx__dot', dotsEl);
 
     const fill = {
-      sig: t => { tag.textContent = t.src; tag.style.background = t.c; meta.textContent = t.meta; qIc.innerHTML = IC[t.ic];
+      sig: t => { tag.textContent = t.src; tag.style.background = t.c; tag.style.color = t.c === 'var(--lilac)' ? '#fff' : ''; meta.textContent = t.meta; qIc.innerHTML = IC[t.ic];
         if (t.ic === 'search' && !reduce) ghost(t.q); else qTx.textContent = t.q; },
       ins: t => { insP.innerHTML = t.ins; },
       con: t => { img.src = G + t.img; img.alt = t.alt; }
